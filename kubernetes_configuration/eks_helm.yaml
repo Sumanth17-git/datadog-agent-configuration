@@ -1,0 +1,569 @@
+nameOverride:
+fullnameOverride:
+targetSystem: "linux"
+commonLabels: {}
+registry:  gcr.io/datadoghq
+datadog:
+  apiKey:  52134cd736600a43f027385697a29952
+  appKey:  c5c1f74bf78a63c2627f75e04a88ab6d9331f8e9
+  appKeyExistingSecret:
+  secretAnnotations: {}
+  secretBackend:
+    command:
+    arguments:
+    timeout:
+    enableGlobalPermissions: true
+    roles: []
+  securityContext:
+    runAsUser: 0
+  hostVolumeMountPropagation: None
+  clusterName: awseks-cluster
+  site:  us5.datadoghq.com
+  dd_url:
+  logLevel: INFO
+  kubeStateMetricsEnabled: false
+  kubeStateMetricsNetworkPolicy:
+    create: false
+  kubeStateMetricsCore:
+    enabled: true
+    rbac:
+      create: true
+    ignoreLegacyKSMCheck: true
+    collectSecretMetrics: true
+    collectConfigMaps: true
+    collectVpaMetrics: false
+    collectCrdMetrics: false
+    collectApiServicesMetrics: false
+    useClusterCheckRunners: false
+    labelsAsTags: {}
+    annotationsAsTags: {}
+  clusterChecks:
+    enabled: true
+    shareProcessNamespace: false
+  nodeLabelsAsTags:
+        team-name: datadog
+        application-name: k8s
+  podLabelsAsTags:
+     app: kube_app
+     release: helm_release
+     team_name: datadog
+  podAnnotationsAsTags: {}
+  namespaceLabelsAsTags: {}
+  tags:
+  - "env:dev"
+  checksCardinality:
+  kubelet:
+    host:
+      valueFrom:
+        fieldRef:
+          fieldPath: status.hostIP
+    tlsVerify:
+    hostCAPath:
+    agentCAPath:
+    podLogsPath:
+  expvarPort: 6000
+  dogstatsd:
+    port: 8125
+    originDetection: false
+    tags: []
+    tagCardinality: low
+    useSocketVolume: true
+    socketPath: /var/run/datadog/dsd.socket
+    hostSocketPath: /var/run/datadog/
+    useHostPort: true
+    useHostPID: false
+    nonLocalTraffic: true
+  useHostPID: true
+  collectEvents: true
+  kubernetesEvents:
+    unbundleEvents: false
+    collectedEventTypes:
+      - kind: Pod
+        reasons:
+          - Failed
+          - BackOff
+          - Unhealthy
+          - FailedScheduling
+          - FailedMount
+          - FailedAttachVolume
+      - kind: Node
+        reasons:
+          - TerminatingEvictedPod
+          - NodeNotReady
+          - Rebooted
+          - HostPortConflict
+      - kind: CronJob
+        reasons:
+          - SawCompletedJob
+  clusterTagger:
+    collectKubernetesTags: false
+  leaderElection: true
+  leaderLeaseDuration:
+  leaderElectionResource: configmap
+  remoteConfiguration:
+    enabled: true
+  logs:
+    enabled: true
+    containerCollectAll: true
+    containerCollectUsingFiles: false
+    autoMultiLineDetection: true
+  apm:
+    socketEnabled: true
+    portEnabled: true
+    enabled: true
+    port: 8126
+    useSocketVolume: false
+    socketPath: /var/run/datadog/apm.socket
+    hostSocketPath: /var/run/datadog/
+    instrumentation:
+      enabled: true
+      enabledNamespaces: []
+      disabledNamespaces: []
+      libVersions:
+        java: v1.22.0
+        python: v1.20.6
+  containerRuntimeSupport:
+    enabled: true
+  processAgent:
+    enabled: true
+    processCollection: true
+    stripProcessArguments: false
+    processDiscovery: true
+  osReleasePath: /etc/os-release
+  systemProbe:
+    enabled: false
+    debugPort: 0
+    enableConntrack: false
+    seccomp: localhost/system-probe
+    seccompRoot: /var/lib/kubelet/seccomp
+    bpfDebug: false
+    apparmor: unconfined
+    enableTCPQueueLength: false
+    enableOOMKill: false
+    mountPackageManagementDirs: []
+    runtimeCompilationAssetDir: /var/tmp/datadog-agent/system-probe
+    btfPath: ""
+    collectDNSStats: false
+    maxTrackedConnections: 131072
+    conntrackMaxStateSize: 131072
+    conntrackInitTimeout: 10s
+    enableDefaultOsReleasePaths: false
+    enableDefaultKernelHeadersPaths: false
+  containerImageCollection:
+    enabled: true
+  orchestratorExplorer:
+    enabled: true
+    container_scrubbing:
+      enabled: true
+    customResources: []
+  helmCheck:
+    enabled: false
+    collectEvents: false
+    valuesAsTags: {}
+  networkMonitoring:
+    enabled: true
+  serviceMonitoring:
+    enabled: true
+  sbom:
+    containerImage:
+      enabled: false
+    host:
+      enabled: false
+  securityAgent:
+    compliance:
+      enabled: false
+      configMap:
+      checkInterval: 20m
+      xccdf:
+        enabled: false
+      host_benchmarks:
+        enabled: false
+    runtime:
+      enabled: false
+      fimEnabled: false
+      policies:
+        configMap:
+      syscallMonitor:
+        enabled: false
+      network:
+        enabled: true
+      activityDump:
+        enabled: true
+        tracedCgroupsCount: 3
+        cgroupDumpTimeout: 20
+        cgroupWaitListSize: 0
+        pathMerge:
+          enabled: false
+      securityProfile:
+        enabled: false
+  networkPolicy:
+    create: false
+    flavor: kubernetes
+    cilium:
+      dnsSelector:
+        toEndpoints:
+          - matchLabels:
+              "k8s:io.kubernetes.pod.namespace": kube-system
+              "k8s:k8s-app": kube-dns
+  prometheusScrape:
+    enabled: false
+    serviceEndpoints: false
+    additionalConfigs: []
+    version: 2
+  ignoreAutoConfig: []
+  containerExclude:
+  containerInclude:
+  containerExcludeLogs:
+  containerIncludeLogs:
+  containerExcludeMetrics:
+  containerIncludeMetrics:
+  excludePauseContainer: true
+  containerLifecycle:
+    enabled: true
+clusterAgent:
+  enabled: true
+  shareProcessNamespace: false
+  image:
+    name: cluster-agent
+    tag: 7.49.1
+    digest: ""
+    repository:
+    pullPolicy: IfNotPresent
+    pullSecrets: []
+    doNotCheckTag:
+  securityContext: {}
+  containers:
+    clusterAgent:
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+    initContainers:
+      securityContext: {}
+  command: []
+  token: ""
+  tokenExistingSecret: ""
+  replicas: 2
+  revisionHistoryLimit: 10
+  rbac:
+    create: true
+    flareAdditionalPermissions: true
+    serviceAccountName: default
+    serviceAccountAnnotations: {}
+    automountServiceAccountToken: true
+  podSecurity:
+    podSecurityPolicy:
+      create: false
+    securityContextConstraints:
+      create: false
+  metricsProvider:
+    enabled: false
+    registerAPIService: true
+    wpaController: false
+    useDatadogMetrics: false
+    createReaderRbac: true
+    aggregator: avg
+    service:
+      type: ClusterIP
+      port: 8443
+    endpoint:
+  env: []
+  envFrom: []
+  envDict: {}
+  admissionController:
+    enabled: true
+    webhookName: datadog-webhook
+    mutateUnlabelled: false
+    configMode:
+    failurePolicy: Ignore
+    remoteInstrumentation:
+      enabled: false
+    port: 8000
+  confd: {}
+  advancedConfd: {}
+  resources: {}
+  priorityClassName:
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  topologySpreadConstraints: []
+  healthPort: 5556
+  livenessProbe:
+    initialDelaySeconds: 15
+    periodSeconds: 15
+    timeoutSeconds: 5
+    successThreshold: 1
+    failureThreshold: 6
+  readinessProbe:
+    initialDelaySeconds: 15
+    periodSeconds: 15
+    timeoutSeconds: 5
+    successThreshold: 1
+    failureThreshold: 6
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  deploymentAnnotations: {}
+  podAnnotations: {}
+  useHostNetwork: false
+  dnsConfig: {}
+  volumes: []
+  volumeMounts: []
+  datadog_cluster_yaml: {}
+  createPodDisruptionBudget: true
+  networkPolicy:
+    create: false
+  additionalLabels: {}
+  containerExclude:
+  containerInclude:
+existingClusterAgent:
+  join: false
+  tokenSecretName:
+  serviceName:
+  clusterchecksEnabled: true
+fips:
+  enabled: false
+  port: 9803
+  portRange: 15
+  use_https: false
+  resources: {}
+  local_address: "127.0.0.1"
+  image:
+    name: fips-proxy
+    tag: 1.0.0
+    pullPolicy: IfNotPresent
+    digest: ""
+    repository:
+  customFipsConfig: {}
+agents:
+  enabled: true
+  shareProcessNamespace: false
+  revisionHistoryLimit: 10
+  image:
+    name: agent
+    tag: 7.49.1
+    digest: ""
+    tagSuffix: ""
+    repository:
+    doNotCheckTag:
+    pullPolicy: IfNotPresent
+    pullSecrets: []
+  rbac:
+    create: true
+    serviceAccountName: default
+    serviceAccountAnnotations: {}
+    automountServiceAccountToken: true
+  podSecurity:
+    podSecurityPolicy:
+      create: false
+    securityContextConstraints:
+      create: false
+    seLinuxContext:
+      rule: MustRunAs
+      seLinuxOptions:
+        user: system_u
+        role: system_r
+        type: spc_t
+        level: s0
+    privileged: false
+    capabilities:
+      - SYS_ADMIN
+      - SYS_RESOURCE
+      - SYS_PTRACE
+      - NET_ADMIN
+      - NET_BROADCAST
+      - NET_RAW
+      - IPC_LOCK
+      - CHOWN
+      - AUDIT_CONTROL
+      - AUDIT_READ
+      - DAC_READ_SEARCH
+    allowedUnsafeSysctls: []
+    volumes:
+      - configMap
+      - downwardAPI
+      - emptyDir
+      - hostPath
+      - secret
+    seccompProfiles:
+      - "runtime/default"
+      - "localhost/system-probe"
+    apparmor:
+      enabled: true
+    apparmorProfiles:
+      - "runtime/default"
+      - "unconfined"
+    defaultApparmor: runtime/default
+  containers:
+    agent:
+      env: []
+      envFrom: []
+      envDict: {}
+      logLevel:
+      resources: {}
+      healthPort: 5555
+      livenessProbe:
+        initialDelaySeconds: 15
+        periodSeconds: 15
+        timeoutSeconds: 5
+        successThreshold: 1
+        failureThreshold: 6
+      readinessProbe:
+        initialDelaySeconds: 15
+        periodSeconds: 15
+        timeoutSeconds: 5
+        successThreshold: 1
+        failureThreshold: 6
+      securityContext: {}
+      ports: []
+    processAgent:
+      env: []
+      envFrom: []
+      envDict: {}
+      logLevel:
+      resources: {}
+      securityContext: {}
+      ports: []
+    traceAgent:
+      env: []
+      envFrom: []
+      envDict: {}
+      logLevel:
+      resources: {}
+      livenessProbe:
+        initialDelaySeconds: 15
+        periodSeconds: 15
+        timeoutSeconds: 5
+      securityContext: {}
+      ports: []
+    systemProbe:
+      env: []
+      envFrom: []
+      envDict: {}
+      logLevel:
+      resources: {}
+      securityContext:
+        privileged: true
+        capabilities:
+          add: ["SYS_ADMIN", "SYS_RESOURCE", "SYS_PTRACE", "NET_ADMIN", "NET_BROADCAST", "NET_RAW", "IPC_LOCK", "CHOWN", "DAC_READ_SEARCH"]
+      ports: []
+    securityAgent:
+      env: []
+      envFrom: []
+      envDict: {}
+      logLevel:
+      resources: {}
+      ports: []
+    initContainers:
+      resources: {}
+      securityContext: {}
+      volumeMounts: []
+  volumes: []
+  volumeMounts: []
+  useHostNetwork: false
+  dnsConfig: {}
+  daemonsetAnnotations: {}
+  podAnnotations: {}
+  tolerations: []
+  nodeSelector: {}
+  affinity: {}
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: "10%"
+  priorityClassCreate: false
+  priorityClassName:
+  priorityPreemptionPolicyValue: PreemptLowerPriority
+  priorityClassValue: 1000000000
+  podLabels: {}
+  additionalLabels: {}
+  useConfigMap:
+  customAgentConfig: {}
+  networkPolicy:
+    create: false
+  localService:
+    overrideName: ""
+    forceLocalServiceEnabled: false
+clusterChecksRunner:
+  enabled: false
+  image:
+    name: agent
+    tag: 7.49.1
+    digest: ""
+    tagSuffix: ""
+    repository:
+    pullPolicy: IfNotPresent
+    pullSecrets: []
+  createPodDisruptionBudget: false
+  rbac:
+    create: true
+    dedicated: false
+    serviceAccountAnnotations: {}
+    automountServiceAccountToken: true
+    serviceAccountName: default
+  replicas: 2
+  revisionHistoryLimit: 10
+  resources: {}
+  affinity: {}
+  topologySpreadConstraints: []
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  dnsConfig: {}
+  priorityClassName:
+  nodeSelector: {}
+  tolerations: []
+  healthPort: 5557
+  livenessProbe:
+    initialDelaySeconds: 15
+    periodSeconds: 15
+    timeoutSeconds: 5
+    successThreshold: 1
+    failureThreshold: 6
+  readinessProbe:
+    initialDelaySeconds: 15
+    periodSeconds: 15
+    timeoutSeconds: 5
+    successThreshold: 1
+    failureThreshold: 6
+  deploymentAnnotations: {}
+  podAnnotations: {}
+  env: []
+  envFrom: []
+  envDict: {}
+  volumes: []
+  volumeMounts: []
+  networkPolicy:
+    create: false
+  additionalLabels: {}
+  securityContext: {}
+  ports: []
+datadog-crds:
+  crds:
+    datadogMetrics: true
+kube-state-metrics:
+  image:
+    repository: registry.k8s.io/kube-state-metrics/kube-state-metrics
+  rbac:
+    create: true
+  serviceAccount:
+    create: true
+    name:
+  resources: {}
+  nodeSelector:
+    kubernetes.io/os: linux
+providers:
+  gke:
+    autopilot: false
+    cos: false
+  eks:
+    ec2:
+      useHostnameFromFile: false
+  aks:
+    enabled: false
+remoteConfiguration:
+  enabled: true
+
